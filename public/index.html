@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find direct booking links for vacation rentals and save 10-15% on platform fees. Skip Airbnb and Booking.com fees by booking direct with property owners.">
+  <meta name="keywords" content="direct booking, vacation rental, save money, Airbnb alternative, book direct, holiday rental">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="DirectStay - Book Holiday Rentals Direct & Save 10-15%">
+  <meta property="og:description" content="Find direct booking links for vacation rental properties. Skip platform fees and save hundreds on your next holiday.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://directstay.com">
+
+  <!-- Schema.org markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "DirectStay",
+    "description": "Find direct booking links for vacation rental properties and save on platform fees",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <title>DirectStay - Book Holiday Rentals Direct & Save 10-15%</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Google Analytics (loaded conditionally if GA_MEASUREMENT_ID is set) -->
+  <script>
+    // GA will be initialized from the server-injected config if available
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" aria-label="DirectStay home">
+        <span class="logo-icon">&#9978;</span>
+        <span class="logo-text">DirectStay</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link active" data-page="home">Home</a></li>
+        <li><a href="/faq" class="nav-link" data-page="faq">FAQ</a></li>
+        <li><a href="/about" class="nav-link" data-page="about">About</a></li>
+        <li><a href="/privacy" class="nav-link" data-page="privacy">Privacy</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main id="app">
+    <!-- Home / Landing Page -->
+    <div id="page-home" class="page active">
+
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container">
+          <h1>Book Holiday Rentals Direct<br><span class="highlight">Save 10-15% on Booking Fees</span></h1>
+          <p class="hero-sub">Platform fees on Airbnb and Booking.com can add &pound;500+ to a family holiday. Find the property&rsquo;s direct booking link and keep that money for yourself.</p>
+          <div class="hero-steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <p>Find a property you love</p>
+            </div>
+            <div class="step-arrow">&rarr;</div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <p>Paste the URL here</p>
+            </div>
+            <div class="step-arrow">&rarr;</div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <p>Book direct &amp; save</p>
+            </div>
+          </div>
+          <a href="#search-section" class="btn btn-primary btn-lg">Try It Now &mdash; It&rsquo;s Free</a>
+        </div>
+      </section>
+
+      <!-- Search Section -->
+      <section id="search-section" class="search-section">
+        <div class="container">
+          <h2>Find the Direct Booking Link</h2>
+
+          <!-- Input Method Tabs -->
+          <div class="input-tabs" role="tablist">
+            <button class="input-tab active" role="tab" aria-selected="true" data-tab="url">Paste URL</button>
+            <button class="input-tab" role="tab" aria-selected="false" data-tab="manual">Enter Details</button>
+          </div>
+
+          <!-- URL Input -->
+          <div class="input-panel active" id="tab-url">
+            <form id="url-form" class="search-form">
+              <label for="property-url" class="sr-only">Property URL</label>
+              <div class="input-group">
+                <input
+                  type="url"
+                  id="property-url"
+                  name="url"
+                  placeholder="Paste Airbnb, Booking.com, or VRBO link here..."
+                  class="input-main"
+                  autocomplete="off"
+                  required
+                >
+                <button type="submit" class="btn btn-primary">
+                  <span class="btn-text">Find Direct Link</span>
+                  <span class="btn-icon">&#8594;</span>
+                </button>
+              </div>
+              <p class="input-hint">Supports Airbnb, Booking.com, and VRBO links</p>
+            </form>
+          </div>
+
+          <!-- Manual Input -->
+          <div class="input-panel" id="tab-manual">
+            <form id="manual-form" class="search-form">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="property-name">Property Name <span class="required">*</span></label>
+                  <input
+                    type="text"
+                    id="property-name"
+                    name="propertyName"
+                    placeholder='e.g. "Villa Serena" or "Seaside Cottage"'
+                    class="input-field"
+                    required
+                  >
+                </div>
+                <div class="form-field">
+                  <label for="property-location">Location <span class="required">*</span></label>
+                  <input
+                    type="text"
+                    id="property-location"
+                    name="location"
+                    placeholder='e.g. "Algarve, Portugal"'
+                    class="input-field"
+                    required
+                  >
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="property-images">Property Photos (optional, up to 3)</label>
+                <div class="upload-area" id="upload-area">
+                  <input type="file" id="property-images" name="images" accept="image/*" multiple class="sr-only">
+                  <div class="upload-placeholder">
+                    <span class="upload-icon">&#128247;</span>
+                    <p>Drop photos here or <button type="button" class="link-btn" id="upload-trigger">browse</button></p>
+                    <p class="upload-hint">Helps find the exact property via reverse image search</p>
+                  </div>
+                  <div class="upload-previews" id="upload-previews"></div>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">
+                <span class="btn-text">Search for Direct Booking</span>
+                <span class="btn-icon">&#8594;</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Loading State -->
+      <section id="loading-section" class="loading-section hidden">
+        <div class="container">
+          <div class="loading-card">
+            <div class="loading-spinner"></div>
+            <h3 id="loading-title">Searching for direct booking links...</h3>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p class="loading-step" id="loading-step">Extracting property details...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Section -->
+      <section id="results-section" class="results-section hidden">
+        <div class="container">
+          <!-- Property Info -->
+          <div class="property-info" id="property-info">
+            <h3 id="result-property-name"></h3>
+            <p id="result-property-location" class="property-location"></p>
+            <p id="result-platform-note" class="platform-note"></p>
+          </div>
+
+          <!-- Savings Banner -->
+          <div class="savings-banner">
+            <span class="savings-icon">&#128176;</span>
+            <p>By booking direct, you could <strong>save approximately 10-15%</strong> on service fees. That's often &pound;100-500+ on a week-long stay.</p>
+          </div>
+
+          <!-- Results List -->
+          <div id="results-list" class="results-list"></div>
+
+          <!-- Management Companies -->
+          <div id="management-section" class="management-section hidden">
+            <h4>Property Management Companies Found</h4>
+            <div id="management-list" class="management-list"></div>
+          </div>
+
+          <!-- No Results -->
+          <div id="no-results" class="no-results hidden">
+            <h3>No direct booking links found</h3>
+            <p>We couldn't find a direct booking link for this property. This might mean:</p>
+            <ul>
+              <li>The property is only listed on one platform</li>
+              <li>The owner/manager doesn't have their own website</li>
+              <li>The property name on the direct site may differ</li>
+            </ul>
+            <p>Try searching with different details, or enter the property name manually.</p>
+          </div>
+
+          <!-- Tips Section -->
+          <div class="tips-section">
+            <h4>How to Verify This Is the Right Property</h4>
+            <ul class="tips-list">
+              <li><strong>Compare photos</strong> &ndash; Open the direct site and platform listing side by side. Match interior photos, views, and layout.</li>
+              <li><strong>Check the address</strong> &ndash; The direct booking site often shows a more precise location than platforms.</li>
+              <li><strong>Look at amenities</strong> &ndash; Bedroom count, pool, parking &mdash; these should match exactly.</li>
+              <li><strong>Contact the host</strong> &ndash; If unsure, message through the platform and ask if they have a direct website.</li>
+              <li><strong>Read reviews</strong> &ndash; Check for reviews on Google Maps or the management company&rsquo;s site.</li>
+            </ul>
+          </div>
+
+          <!-- Share Section -->
+          <div class="share-section">
+            <p>Found this useful? Share with fellow travellers:</p>
+            <div class="share-buttons">
+              <button class="share-btn share-whatsapp" id="share-whatsapp" aria-label="Share on WhatsApp">
+                WhatsApp
+              </button>
+              <button class="share-btn share-facebook" id="share-facebook" aria-label="Share on Facebook">
+                Facebook
+              </button>
+              <button class="share-btn share-copy" id="share-copy" aria-label="Copy link">
+                Copy Link
+              </button>
+            </div>
+          </div>
+
+          <!-- Email Capture -->
+          <div class="email-capture">
+            <h4>Can&rsquo;t find your property?</h4>
+            <p>Leave your email and we&rsquo;ll let you know when we improve our search.</p>
+            <form id="email-form" class="email-form">
+              <div class="input-group">
+                <input
+                  type="email"
+                  id="capture-email"
+                  placeholder="your@email.com"
+                  class="input-field"
+                  required
+                >
+                <button type="submit" class="btn btn-secondary">Notify Me</button>
+              </div>
+            </form>
+            <p id="email-success" class="email-success hidden">Thanks! We&rsquo;ll be in touch.</p>
+          </div>
+
+          <!-- Search Again -->
+          <div class="search-again">
+            <button class="btn btn-outline" id="search-again-btn">Search Another Property</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Social Proof Placeholder -->
+      <section class="social-proof">
+        <div class="container">
+          <h3>Trusted by Savvy Travellers</h3>
+          <div class="proof-grid">
+            <div class="proof-card">
+              <p class="proof-stat">10-15%</p>
+              <p class="proof-label">Average savings when booking direct</p>
+            </div>
+            <div class="proof-card">
+              <p class="proof-stat">&pound;500+</p>
+              <p class="proof-label">Typical fees avoided on a week-long stay</p>
+            </div>
+            <div class="proof-card">
+              <p class="proof-stat">Free</p>
+              <p class="proof-label">Our tool costs nothing to use</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- FAQ Page -->
+    <div id="page-faq" class="page">
+      <section class="page-content">
+        <div class="container">
+          <h1>Frequently Asked Questions</h1>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>How does DirectStay work?</summary>
+              <p>DirectStay takes the property listing URL from platforms like Airbnb, Booking.com, or VRBO, extracts key details (property name, location, host info), and then searches the web to find the same property listed on the owner&rsquo;s or management company&rsquo;s own website. This lets you book directly and avoid platform service fees.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>How much money can I actually save?</summary>
+              <p>Most platforms charge 10-15% in service fees. On a &pound;2,000 weekly rental, that&rsquo;s &pound;200-300 in fees. Some property managers also offer direct booking discounts, loyalty perks, or flexible cancellation policies that platforms don&rsquo;t.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Is it safe to book directly with property owners?</summary>
+              <p>Yes, in most cases. Legitimate property management companies have their own booking systems with secure payment processing. Look for HTTPS, known payment processors (Stripe, PayPal), and reviews on Google or Trustpilot. Our tips section in the results helps you verify.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>What if you can&rsquo;t find a direct booking link?</summary>
+              <p>Not all properties have direct booking websites &mdash; some owners only list on platforms. If we can&rsquo;t find a direct link, we&rsquo;ll let you know and suggest trying with manual entry. You can also message the host through the platform to ask.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Do you store my personal data?</summary>
+              <p>No. We don&rsquo;t store any personal data. We only log anonymised search queries (property name and location) and which results get clicked, to improve our search quality. See our <a href="/privacy" data-page="privacy">Privacy Policy</a> for details.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Which platforms do you support?</summary>
+              <p>Currently we support Airbnb, Booking.com, and VRBO/HomeAway. You can also skip the URL entirely and enter the property name and location manually &mdash; this works for any platform.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>What if the direct site price is the same or higher?</summary>
+              <p>Occasionally, smaller operators price identically across channels due to parity agreements. However, many still offer perks for direct bookings: free cancellation, welcome packs, or loyalty discounts. It&rsquo;s always worth checking.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Is DirectStay free?</summary>
+              <p>Yes, completely free. We plan to sustain the service through optional affiliate partnerships with property management companies in the future.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="page-about" class="page">
+      <section class="page-content">
+        <div class="container">
+          <h1>About DirectStay</h1>
+
+          <div class="about-content">
+            <p>DirectStay was built by travellers, for travellers. After years of paying hefty platform fees on holiday rentals &mdash; and discovering that many properties have their own booking websites &mdash; we built the tool we wished existed.</p>
+
+            <h3>Our Mission</h3>
+            <p>To help travellers find direct booking links for vacation rental properties, saving them money while supporting property owners who want to build direct relationships with their guests.</p>
+
+            <h3>How It Works</h3>
+            <p>We use web search technology to match properties listed on platforms like Airbnb with their direct booking websites. Our algorithm searches for the property name, location, host information, and even property photos to find the most likely matches.</p>
+
+            <h3>For Property Managers</h3>
+            <p>If you manage vacation rental properties and would like to ensure your direct booking website appears in our results, or if you&rsquo;re interested in our affiliate programme, we&rsquo;d love to hear from you.</p>
+            <p>Get in touch: <strong>hello@directstay.com</strong></p>
+
+            <h3>Affiliate Programme</h3>
+            <p>We&rsquo;re building an affiliate programme for property management companies. If you&rsquo;d like to be notified when this launches, please email us at the address above with &ldquo;Affiliate&rdquo; in the subject line.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Privacy Policy Page -->
+    <div id="page-privacy" class="page">
+      <section class="page-content">
+        <div class="container">
+          <h1>Privacy Policy</h1>
+
+          <div class="privacy-content">
+            <p><strong>Last updated:</strong> February 2025</p>
+
+            <h3>What We Collect</h3>
+            <p>DirectStay is designed with privacy in mind. We collect minimal data:</p>
+            <ul>
+              <li><strong>Search queries:</strong> Property names and locations you search for (not personal data).</li>
+              <li><strong>Click data:</strong> Which direct booking links you click, so we can measure result quality.</li>
+              <li><strong>Email addresses:</strong> Only if you voluntarily submit your email in our notification form.</li>
+            </ul>
+
+            <h3>What We Don&rsquo;t Collect</h3>
+            <ul>
+              <li>We don&rsquo;t use cookies for tracking (only essential functional cookies).</li>
+              <li>We don&rsquo;t store your IP address.</li>
+              <li>We don&rsquo;t track you across websites.</li>
+              <li>We don&rsquo;t sell or share any data with third parties.</li>
+            </ul>
+
+            <h3>Analytics</h3>
+            <p>We use privacy-focused analytics to understand how people use DirectStay. This includes page views and search completion rates, but no personal identification.</p>
+
+            <h3>Third-Party Services</h3>
+            <p>We use Google Custom Search API to find direct booking links. Your search queries (property names and locations) are sent to Google as part of this process. Google&rsquo;s privacy policy applies to their handling of this data.</p>
+
+            <h3>Data Retention</h3>
+            <p>Search logs and click data are retained for up to 12 months for quality improvement, then deleted. Email addresses are retained until you request removal.</p>
+
+            <h3>Your Rights</h3>
+            <p>You can request deletion of any data we hold about you by emailing <strong>hello@directstay.com</strong>.</p>
+
+            <h3>Contact</h3>
+            <p>For any privacy questions, contact us at <strong>hello@directstay.com</strong>.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <p>&copy; 2025 DirectStay. All rights reserved.</p>
+        <ul class="footer-links">
+          <li><a href="/faq" data-page="faq">FAQ</a></li>
+          <li><a href="/about" data-page="about">About</a></li>
+          <li><a href="/privacy" data-page="privacy">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
